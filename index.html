@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dalat archive</title>
+<meta name="claude:search" content="A visual archive of Đà Lạt, Vietnam, shown as a dense wall of numbered photo tiles for its buildings, people and communities. Click a tile to open an entry, or use the text index below the wall. Plain white pages with small lowercase type, in the style of an object catalogue.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#777;--tile:#ececec;--line:#ddd;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101010;--ink:#eee;--muted:#888;--tile:#1e1e1e;--line:#2a2a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101010;--ink:#eee;--muted:#888;--tile:#1e1e1e;--line:#2a2a2a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 13px/1.5 Helvetica,Arial,sans-serif;text-transform:lowercase}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;justify-content:space-between;padding:12px 14px}
+header b{font-weight:700}
+nav a{margin-left:18px;text-decoration:none}
+nav a[aria-current=page]{text-decoration:underline}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;padding:0 14px}
+.tile{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden;display:block;text-decoration:none}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .n{position:absolute;left:6px;top:5px;font-size:11px;color:var(--muted)}
+.tile .nm{position:absolute;left:6px;right:6px;bottom:5px;font-size:11px;opacity:0;line-height:1.25}
+.tile:hover .nm,.tile:focus-visible .nm{opacity:1}
+.tile:hover img,.tile:focus-visible img{opacity:.25}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.index{padding:28px 14px 48px;line-height:1.7;max-width:900px}
+.index a{margin-right:14px;text-decoration:none;white-space:nowrap}
+.index a:hover{text-decoration:underline}
+.page{padding:16px 14px 64px;max-width:760px}
+.page h2{font-size:13px;font-weight:700;margin:26px 0 4px}
+.page p{margin:0 0 8px;max-width:62ch}
+.item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:8px 14px 64px}
+.big{aspect-ratio:4/3;background:var(--tile);position:relative;overflow:hidden}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.big span{position:absolute;left:10px;top:8px;color:var(--muted)}
+.item h1{font-size:13px;font-weight:700;margin:0 0 10px}
+.item dl{margin:0 0 14px}
+.item dt{color:var(--muted);float:left;width:5.5em}
+.item dd{margin:0 0 2px 5.5em}
+.item p{max-width:50ch}
+.pn{display:flex;gap:18px;margin-top:20px}
+@media (max-width:720px){.item{grid-template-columns:1fr}}
+footer{padding:0 14px 28px;color:var(--muted)}
+footer button{font:inherit;text-transform:lowercase;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <b><a href="#" style="text-decoration:none">dalat archive</a></b>
+  <nav id="nav"><a href="#" data-p="overview">overview</a><a href="#info" data-p="info">info</a></nav>
+</header>
+<div id="view"></div>
+<footer><button id="theme">light / dark</button></footer>
+
+<script>
+/* To add photos: put files in an images/ folder named by entry number, for example images/001.jpg */
+const D=[
+["Alexandre Yersin","person","1893","lang biang plateau","The Swiss-French physician led expeditions onto the Lang Biang plateau in 1893 and later argued that the cool highlands could host a hill station for the colony."],
+["Lạt, Chil and Srê communities","community","before 1893","lang biang plateau","Highland communities, among them the Lạt, Chil and Srê (K’Ho), lived on the plateau long before the French town. The name Đà Lạt is commonly linked to the Lạt people."],
+["Dalat Palace Hotel","building","1922","trần phú street","One of the first grand hotels of the hill station, opened in the early 1920s above Xuân Hương Lake in a French colonial style."],
+["Ernest Hébrard","person","1923","xuân hương lake","The French urbanist produced the 1923 plan that organised the town around the lake, with zones for villas, administration and markets."],
+["Đà Lạt Cathedral","building","1931–1942","trần phú street","Known locally as the Rooster Church for the weathervane on its bell tower. Construction ran through the 1930s and early 1940s."],
+["Đà Lạt Railway Station","building","1932–1938","quang trung street","An Art Deco station whose three-gabled roofline is often compared with the peaks of Lang Biang. Today it holds mostly heritage trains and tourist rides."],
+["Bảo Đại Summer Palace","building","1933–1938","triệu việt vương street","A modernist residence of the last emperor of Vietnam, built among pines with clean geometric volumes and period interiors."],
+["Domaine de Marie","building","1943","ngô quyền street","A convent with French rural architecture, built by nuns in the early 1940s, with pink walls and a pitched roof."],
+["Hằng Nga Guesthouse (Crazy House)","building","1990","huỳnh thúc kháng street","An organic, tree-like complex of curving stairs, tunnels and sculpted rooms, built in stages as a guesthouse and a deliberate break from colonial order."],
+["Đặng Việt Nga","person","1990","hằng nga guesthouse","Architect and designer of the Hằng Nga Guesthouse, which she has kept extending since the 1990s."]
+];
+const pad=i=>String(i+1).padStart(3,"0");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img=(i,cls)=>`<img src="images/${pad(i)}.jpg" alt="${esc(D[i][0])}" ${cls||""} loading="lazy" onerror="this.remove()">`;
+const v=document.getElementById("view");
+
+function overview(){
+  v.innerHTML=`<div class="wall">${D.map((d,i)=>`<a class="tile" href="#${pad(i)}" aria-label="${esc(d[0])}">${img(i)}<span class="n">${pad(i)}</span><span class="nm">${esc(d[0])}</span></a>`).join("")}</div>
+  <div class="index">${D.map((d,i)=>`<a href="#${pad(i)}">${esc(d[0])}</a>`).join(" ")}</div>`;
+}
+function item(i){
+  const d=D[i],p=i>0?`<a href="#${pad(i-1)}">&lt; previous</a>`:"",n=i<D.length-1?`<a href="#${pad(i+1)}">next &gt;</a>`:"";
+  v.innerHTML=`<div class="item"><div class="big">${img(i)}<span>${pad(i)}</span></div>
+  <div><h1>${esc(d[0])}</h1><dl><dt>kind</dt><dd>${esc(d[1])}</dd><dt>year</dt><dd>${esc(d[2])}</dd><dt>place</dt><dd>${esc(d[3])}</dd></dl>
+  <p>${esc(d[4])}</p><div class="pn">${p}${n}</div><p style="margin-top:20px"><a href="#">&lt;&lt;&lt;&lt;&lt; back to archive</a></p></div></div>`;
+}
+function info(){
+  v.innerHTML=`<div class="page">
+  <h2>● archive last updated in december 2026</h2>
+  <p>dalat archive is a collection of buildings, people and communities connected to the architecture and history of Đà Lạt, Vietnam. it grows as research and photographs are added.</p>
+  <h2>● definition</h2>
+  <p>an entry is a building, a person or a community that shaped, or was shaped by, the built environment of the hill station.</p>
+  <h2>● submission</h2>
+  <p>to suggest an entry, send images and a short description to your-email@example.com. credits and sources are always welcome.</p>
+  <h2>● note</h2>
+  <p>the starter entries are short summaries written from general knowledge. check dates and spellings against your own sources before publishing.</p>
+  <p style="margin-top:20px"><a href="#">&lt;&lt;&lt;&lt;&lt; back to archive</a></p></div>`;
+}
+function route(){
+  const h=location.hash.slice(1);
+  const num=/^\d{3}$/.test(h)?parseInt(h,10)-1:-1;
+  if(h==="info")info();else if(num>=0&&num<D.length)item(num);else overview();
+  document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(h==="info"?"info":"overview")?"page":"false"));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+document.getElementById("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=getComputedStyle(r).colorScheme.includes("dark")?"light":"dark"};
+route();
+</script>
+</body>
+</html>

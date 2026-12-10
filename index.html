@@ -56,7 +56,7 @@ footer button{font:inherit;text-transform:lowercase;color:inherit;background:non
 <footer><button id="theme">light / dark</button></footer>
 
 <script>
-/* To add photos: put files in an images/ folder named by entry number, for example images/001.jpg */
+/* To add photos: put files in an images/ folder named by entry number, for example images/001.jpeg */
 const D=[
 ["Alexandre Yersin","person","1893","lang biang plateau","The Swiss-French physician led expeditions onto the Lang Biang plateau in 1893 and later argued that the cool highlands could host a hill station for the colony."],
 ["Lạt, Chil and Srê communities","community","before 1893","lang biang plateau","Highland communities, among them the Lạt, Chil and Srê (K’Ho), lived on the plateau long before the French town. The name Đà Lạt is commonly linked to the Lạt people."],
@@ -71,7 +71,7 @@ const D=[
 ];
 const pad=i=>String(i+1).padStart(3,"0");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const img=(i,cls)=>`<img src="images/${pad(i)}.jpg" alt="${esc(D[i][0])}" ${cls||""} loading="lazy" onerror="this.remove()">`;
+const img=(i,cls)=>`<img src="images/${pad(i)}.jpeg" alt="${esc(D[i][0])}" ${cls||""} loading="lazy" onerror="this.remove()">`;
 const v=document.getElementById("view");
 
 function overview(){
